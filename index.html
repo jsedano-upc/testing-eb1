@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Parques — Acceso inclusivo a espacios públicos</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Anunciador global accesible para lectores de pantalla -->
+  <div id="global-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- HEADER FIJO CON SELECTOR DE PERFIL ACCESIBLE (3 SEGMENTOS) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <img
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22v-7'/><path d='M7 15h10l-3-6h2l-4-7-4 7h2l-3 6z'/></svg>"
+          alt="Ícono de árbol de Conecta Parques"
+          width="28"
+          height="28"
+          class="brand-icon"
+        >
+        <span class="brand-title">CONECTA PARQUES</span>
+      </div>
+
+      <nav class="profile-nav" aria-label="Selector de perfil por segmento">
+        <span class="nav-label" id="profile-selector-label">Perfil activo:</span>
+        <div class="profile-buttons" role="group" aria-labelledby="profile-selector-label">
+          <button
+            type="button"
+            id="btn-seg-1"
+            class="profile-btn is-active"
+            data-target="screen-1"
+            aria-pressed="true"
+          >
+            <span class="profile-tag">Segmento 1</span>
+            <span class="profile-name">Tiempo limitado</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-seg-2"
+            class="profile-btn"
+            data-target="screen-2"
+            aria-pressed="false"
+          >
+            <span class="profile-tag">Segmento 2</span>
+            <span class="profile-name">Salidas grupales</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-seg-3"
+            class="profile-btn"
+            data-target="screen-3"
+            aria-pressed="false"
+          >
+            <span class="profile-tag">Segmento 3</span>
+            <span class="profile-name">Lectura simple y voz</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout" tabindex="-1">
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 1 (SEGMENTO 1): VECINOS CON TIEMPO LIBRE LIMITADO          -->
+    <!-- =================================================================== -->
+    <section id="screen-1" class="segment-screen" aria-labelledby="s1-heading">
+      <div class="module-topbar">
+        <h1 id="s1-heading" class="module-brand">CONECTA PARQUES</h1>
+        <nav class="module-links" aria-label="Accesos rápidos del segmento 1">
+          <a href="#s1-featured-section" class="module-link">Reservar ahora</a>
+          <a href="#s1-categories-section" class="module-link">Categorías</a>
+        </nav>
+      </div>
+
+      <p class="segment-intro">
+        <strong>Perfil: Vecinos con tiempo libre limitado.</strong> Encuentra disponibilidad real y reserva en 2 clics.
+      </p>
+
+      <!-- Buscador accesible -->
+      <form id="s1-search-form" class="search-bar" role="search" aria-label="Buscar espacios o actividades">
+        <div class="search-field-group">
+          <label for="s1-search-input" class="field-label">Buscar espacio o actividad...</label>
+          <input
+            type="search"
+            id="s1-search-input"
+            name="q"
+            class="text-input"
+            placeholder="Ej. cancha sintética, yoga, parque norte..."
+            autocomplete="off"
+          >
+        </div>
+        <button type="submit" class="btn-secondary search-submit">Buscar</button>
+      </form>
+      <div id="s1-search-feedback" class="inline-feedback" aria-live="polite"></div>
+
+      <!-- Chips de filtro rápido -->
+      <div class="chips-bar" role="group" aria-label="Filtros rápidos">
+        <button type="button" id="chip-disponible" class="chip is-active" aria-pressed="true">
+          ✓ Disponible ahora
+        </button>
+        <button type="button" id="chip-cerca" class="chip" aria-pressed="false">
+          Cerca de mí
+        </button>
+        <button
+          type="button"
+          id="chip-mas-filtros"
+          class="chip"
+          aria-expanded="false"
+          aria-controls="s1-extra-filters"
+        >
+          + Filtros
+        </button>
+      </div>
+
+      <!-- Panel desplegable de filtros adicionales -->
+      <div id="s1-extra-filters" class="info-panel" hidden>
+        <h2 class="panel-subtitle">Ajustar filtros rápidos</h2>
+        <div class="extra-filters-grid">
+          <div class="form-group">
+            <label for="s1-filter-distrito" class="field-label">Zona / Distrito</label>
+            <select id="s1-filter-distrito" class="text-input">
+              <option value="todos">Cualquier zona cercana (menos de 15 min)</option>
+              <option value="norte" selected>Parque Norte (A 8 min)</option>
+              <option value="central">Parque Central (A 10 min)</option>
+              <option value="sur">Alameda Sur (A 12 min)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="s1-filter-horario" class="field-label">Tu horario libre</label>
+            <select id="s1-filter-horario" class="text-input">
+              <option value="18:00-20:00" selected>Hoy 18:00 - 20:00</option>
+              <option value="19:00-21:00">Hoy 19:00 - 21:00</option>
+              <option value="07:00-09:00">Mañana 07:00 - 09:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="s1-apply-filters" class="btn-secondary">Aplicar filtros</button>
+        </div>
+      </div>
+
+      <!-- Sección Explora por categoría -->
+      <section id="s1-categories-section" class="content-block" aria-labelledby="s1-cat-title">
+        <h2 id="s1-cat-title" class="section-heading">Explora por categoría</h2>
+        <div class="category-grid">
+          <button type="button" class="category-card" data-category="Fútbol" aria-pressed="false">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B5E20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polygon points='12 7 16 10 14.5 15 9.5 15 8 10'/><line x1='12' y1='2' x2='12' y2='7'/><line x1='21.5' y1='9' x2='16' y2='10'/><line x1='18' y1='20' x2='14.5' y2='15'/><line x1='6' y1='20' x2='9.5' y2='15'/><line x1='2.5' y1='9' x2='8' y2='10'/></svg>"
+              alt="Ícono de balón de Fútbol"
+              width="36"
+              height="36"
+            >
+            <span class="category-name">Fútbol</span>
+            <span class="category-meta">Canchas disponibles hoy</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Yoga" aria-pressed="false">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B5E20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='2.5'/><path d='M4 17c2.5-1.5 5.5-2 8-2s5.5.5 8 2'/><path d='M12 8v7'/><path d='M7 11l5-1 5 1'/></svg>"
+              alt="Ícono de postura de Yoga"
+              width="36"
+              height="36"
+            >
+            <span class="category-name">Yoga</span>
+            <span class="category-meta">Áreas verdes tranquilas</span>
+          </button>
+
+          <button type="button" class="category-card" data-category="Ciclismo" aria-pressed="false">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B5E20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='5.5' cy='17.5' r='3.5'/><circle cx='18.5' cy='17.5' r='3.5'/><path d='M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2'/></svg>"
+              alt="Ícono de bicicleta para Ciclismo"
+              width="36"
+              height="36"
+            >
+            <span class="category-name">Ciclismo</span>
+            <span class="category-meta">Circuitos iluminados</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tarjeta destacada sugerida por IA -->
+      <section id="s1-featured-section" class="content-block" aria-labelledby="s1-ai-title">
+        <article id="s1-ai-card" class="featured-card">
+          <div class="ai-badge-row">
+            <span class="badge-green" id="s1-ai-badge">Sugerido por IA</span>
+            <button
+              type="button"
+              id="s1-why-btn"
+              class="link-btn"
+              aria-expanded="false"
+              aria-controls="s1-why-panel"
+            >
+              ¿Por qué?
+            </button>
+          </div>
+
+          <div id="s1-why-panel" class="ai-explanation" hidden>
+            <p id="s1-why-text">
+              <strong>Criterio de sugerencia:</strong> distancia y tu horario libre 18:00-20:00.
+            </p>
+          </div>
+
+          <h2 id="s1-ai-title" class="card-title">Cancha Sintética Parque Norte</h2>
+          <p id="s1-ai-details" class="card-meta">
+            A 8 min | Libre hoy 18:00-20:00 | Ocupación: Baja
+          </p>
+
+          <!-- Acción principal 10% acento -->
+          <div class="card-primary-action">
+            <button type="button" id="s1-reserve-btn" class="btn-accent">
+              Reservar en 1 paso
+            </button>
+          </div>
+
+          <!-- Controles del usuario sobre la IA -->
+          <div class="ai-controls" role="group" aria-label="Controles del usuario sobre la sugerencia de IA">
+            <button type="button" id="s1-edit-filters-btn" class="btn-outline">Editar filtros</button>
+            <button type="button" id="s1-not-relevant-btn" class="btn-outline">No es relevante</button>
+            <button type="button" id="s1-manual-list-btn" class="btn-outline" aria-expanded="false" aria-controls="s1-manual-section">
+              Ver listado manual
+            </button>
+          </div>
+        </article>
+
+        <!-- Banner de confirmación de reserva -->
+        <div id="s1-confirm-banner" class="confirm-banner" aria-live="polite" hidden>
+          <p id="s1-confirm-text" class="confirm-message">
+            (✓) RESERVA CONFIRMADA #402 | Hoy 18:00-19:00 | Parque Norte
+          </p>
+          <div class="confirm-actions">
+            <button type="button" id="s1-change-time-btn" class="btn-secondary">Cambiar horario</button>
+            <button type="button" id="s1-cancel-res-btn" class="btn-outline">Cancelar</button>
+          </div>
+
+          <div id="s1-time-editor" class="time-editor" hidden>
+            <label for="s1-new-time" class="field-label">Selecciona nuevo horario:</label>
+            <div class="time-editor-row">
+              <select id="s1-new-time" class="text-input">
+                <option value="Hoy 18:00-19:00">Hoy 18:00-19:00</option>
+                <option value="Hoy 19:00-20:00">Hoy 19:00-20:00</option>
+                <option value="Mañana 07:00-08:00">Mañana 07:00-08:00</option>
+              </select>
+              <button type="button" id="s1-save-time-btn" class="btn-secondary">Guardar horario</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Listado manual sin IA -->
+        <div id="s1-manual-section" class="manual-list-panel" hidden>
+          <div class="manual-header">
+            <h2 class="section-heading">Listado manual de espacios (sin filtro de IA)</h2>
+            <button type="button" id="s1-restore-ai-btn" class="link-btn">Volver a vista sugerida</button>
+          </div>
+          <ul id="s1-manual-list" class="manual-list">
+            <li class="manual-item" data-category="Fútbol">
+              <div>
+                <strong>Cancha Sintética Parque Norte</strong>
+                <p>A 8 min | Libre hoy 18:00-20:00 | Ocupación: Baja</p>
+              </div>
+              <button type="button" class="btn-secondary s1-manual-pick" data-space="Cancha Sintética Parque Norte" data-place="Parque Norte">
+                Elegir espacio
+              </button>
+            </li>
+            <li class="manual-item" data-category="Yoga">
+              <div>
+                <strong>Explanada Verde Parque Central</strong>
+                <p>A 10 min | Libre hoy 17:30-19:30 | Ocupación: Baja</p>
+              </div>
+              <button type="button" class="btn-secondary s1-manual-pick" data-space="Explanada Verde Parque Central" data-place="Parque Central">
+                Elegir espacio
+              </button>
+            </li>
+            <li class="manual-item" data-category="Ciclismo">
+              <div>
+                <strong>Circuito Ciclovía Alameda Sur</strong>
+                <p>A 12 min | Libre hoy 18:00-21:00 | Ocupación: Media</p>
+              </div>
+              <button type="button" class="btn-secondary s1-manual-pick" data-space="Circuito Ciclovía Alameda Sur" data-place="Alameda Sur">
+                Elegir espacio
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 2 (SEGMENTO 2): PLANIFICADORES DE SALIDAS GRUPALES         -->
+    <!-- =================================================================== -->
+    <section id="screen-2" class="segment-screen" aria-labelledby="s2-heading" hidden>
+      <div class="module-topbar">
+        <h1 id="s2-heading" class="module-brand">Planificación grupal y familiar</h1>
+        <nav class="module-links" aria-label="Submenú del segmento 2">
+          <a href="#s2-requisitos" class="module-link">Requisitos</a>
+          <a href="#s2-traslado-costos" class="module-link">Traslado y costos</a>
+          <a href="#s2-compartir" class="module-link">Compartir</a>
+        </nav>
+      </div>
+
+      <p class="segment-intro">
+        <strong>Perfil: Planificadores de salidas grupales o familiares.</strong> Valida logística, restricciones, costos y vigencia antes de coordinar con tu grupo.
+      </p>
+
+      <!-- Pestañas de filtro y controles -->
+      <div class="s2-filter-bar">
+        <div class="tabs-group" role="tablist" aria-label="Filtros de comparación de parques">
+          <button
+            type="button"
+            class="filter-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-filter="grupos"
+          >
+            Aptos para grupos
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-filter="distrito"
+          >
+            Por distrito
+          </button>
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected="false"
+            data-filter="costo"
+          >
+            Por costo
+          </button>
+        </div>
+
+        <div class="s2-filter-actions">
+          <button type="button" id="s2-clear-filters" class="btn-outline">Limpiar filtros</button>
+          <button type="button" id="s2-back-comparator" class="btn-outline">Volver al comparador</button>
+        </div>
+      </div>
+      <div id="s2-filter-status" class="inline-feedback" aria-live="polite">
+        Mostrando recintos filtrados por: Aptos para grupos.
+      </div>
+
+      <!-- Alerta destacada (10% acento Naranja) -->
+      <div class="alert-accent" role="alert">
+        <img
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg>"
+          alt="Ícono de advertencia de restricción"
+          width="26"
+          height="26"
+        >
+        <p>
+          <strong>(!) ALERTA DE RESTRICCIÓN:</strong> Solo mayores de 12 años / Requiere DNI al ingreso.
+        </p>
+      </div>
+
+      <!-- Ficha del recinto Parque Zonal Huiracocha -->
+      <article id="s2-requisitos" class="venue-card">
+        <div class="venue-header">
+          <div>
+            <h2 class="card-title">Parque Zonal Huiracocha</h2>
+            <p class="venue-location">San Juan de Lurigancho — Recinto municipal verificado</p>
+          </div>
+          <div class="verification-box">
+            <span class="badge-green">✓ Verificado hoy 09:30</span>
+            <button
+              type="button"
+              id="s2-source-btn"
+              class="link-btn"
+              aria-expanded="false"
+              aria-controls="s2-source-panel"
+            >
+              Fuente oficial municipal -&gt;
+            </button>
+          </div>
+        </div>
+
+        <div id="s2-source-panel" class="ai-explanation" hidden>
+          <p>
+            <strong>Fuente verificada (simulada):</strong> Portal de Servicios de Parques Municipales (SERPAR) — Actualización diaria de aforo y tarifas publicada hoy a las 09:30 h.
+          </p>
+        </div>
+
+        <p class="venue-stats">
+          <strong>Aforo disponible:</strong> 18/30 | <strong>Accesibilidad física:</strong> Rampa/Baño
+        </p>
+
+        <!-- Pestaña activa Reglas e ingreso + Acordeón -->
+        <div class="rules-box">
+          <div class="rules-tab-header">
+            <span id="s2-tab-reglas" class="active-subtab" aria-current="true">Reglas e ingreso</span>
+            <button
+              type="button"
+              id="s2-accordion-btn"
+              class="accordion-trigger"
+              aria-expanded="false"
+              aria-controls="s2-accordion-panel"
+            >
+              + Acordeón detalles
+            </button>
+          </div>
+
+          <div id="s2-accordion-panel" class="accordion-content" hidden>
+            <p class="badge-inline">Resumen IA verificado</p>
+            <p>
+              Ingreso grupal S/ 5 por persona; zonas de parrilla habilitadas hasta las 17:00.
+            </p>
+            <ul class="rules-list">
+              <li>Presentar DNI físico o digital en la puerta principal.</li>
+              <li>Reserva de zona de parrilla válida por orden de llegada hasta completar aforo.</li>
+              <li>Acceso libre de barreras mediante rampa en ingreso norte y servicios higiénicos adaptados.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Controles del usuario -->
+        <div class="ai-controls">
+          <button
+            type="button"
+            id="s2-report-btn"
+            class="btn-outline"
+            aria-expanded="false"
+            aria-controls="s2-report-panel"
+          >
+            Reportar dato incorrecto
+          </button>
+          <button
+            type="button"
+            id="s2-manual-btn"
+            class="link-btn"
+            aria-expanded="false"
+            aria-controls="s2-manual-panel"
+          >
+            Ver ficha manual -&gt;
+          </button>
+        </div>
+
+        <!-- Panel de reporte de error -->
+        <div id="s2-report-panel" class="info-panel" hidden>
+          <form id="s2-report-form">
+            <label for="s2-report-input" class="field-label">
+              ¿Qué dato de la ficha está desactualizado o incorrecto?
+            </label>
+            <textarea
+              id="s2-report-input"
+              class="text-input"
+              rows="2"
+              placeholder="Ej. El costo cambió o la zona de parrillas cierra antes..."
+              required
+            ></textarea>
+            <div class="panel-actions">
+              <button type="submit" class="btn-secondary">Enviar reporte</button>
+            </div>
+          </form>
+          <div id="s2-report-status" class="inline-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Ficha manual completa sin resumen IA -->
+        <div id="s2-manual-panel" class="info-panel" hidden>
+          <h3 class="panel-subtitle">Ficha manual oficial (sin resumen automático)</h3>
+          <dl class="manual-dl">
+            <dt>Dirección:</dt>
+            <dd>Av. Próceres de la Independencia cuadra 15, San Juan de Lurigancho.</dd>
+            <dt>Horario general:</dt>
+            <dd>Lunes a domingo, 06:45 a 18:00 (parrillas hasta 17:00).</dd>
+            <dt>Tarifario completo:</dt>
+            <dd>Adultos y mayores de 12 años: S/ 5.00. Personas con carné CONADIS: ingreso exonerado.</dd>
+            <dt>Requisitos obligatorios:</dt>
+            <dd>DNI vigente. Menores de 12 años no admitidos en zona de circuito grupal seleccionado.</dd>
+          </dl>
+        </div>
+      </article>
+
+      <!-- Panel comparativo fijo en 3 columnas (CSS Grid) -->
+      <section id="s2-traslado-costos" class="content-block" aria-labelledby="s2-comp-heading">
+        <h2 id="s2-comp-heading" class="section-heading">Panel comparativo rápido</h2>
+        <div class="comparator-grid">
+          <article class="comparator-col">
+            <h3 class="comp-title">Traslado</h3>
+            <p class="comp-value" id="comp-traslado">25 min en bus</p>
+            <p class="comp-note">Acceso directo por Av. Próceres / Estación Los Jardines.</p>
+          </article>
+
+          <article class="comparator-col">
+            <h3 class="comp-title">Costo</h3>
+            <p class="comp-value" id="comp-costo">S/ 5 por persona</p>
+            <p class="comp-note">Tarifa grupal vigente; pago en boletería o billetera digital.</p>
+          </article>
+
+          <article class="comparator-col">
+            <h3 class="comp-title">Restricciones</h3>
+            <p class="comp-value" id="comp-restricciones">Mayores de 12 años</p>
+            <p class="comp-note">DNI obligatorio al ingreso para todos los integrantes.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pie de acciones Pantalla 2 -->
+      <div id="s2-compartir" class="action-footer">
+        <button type="button" id="s2-download-btn" class="btn-secondary">
+          Descargar ficha resumida
+        </button>
+        <button type="button" id="s2-share-btn" class="btn-accent">
+          Compartir ficha vigente
+        </button>
+      </div>
+      <div id="s2-share-status" class="confirm-banner" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 3 (SEGMENTO 3): LECTURA SIMPLE, LETRA GRANDE Y VOZ         -->
+    <!-- =================================================================== -->
+    <section id="screen-3" class="segment-screen screen-simple" aria-labelledby="s3-heading" hidden>
+      <!-- Submenú reducido -->
+      <div class="module-topbar simple-topbar">
+        <h1 id="s3-heading" class="module-brand">Conecta Parques — Guía fácil</h1>
+        <nav class="module-links" aria-label="Menú simple del segmento 3">
+          <a href="#s3-inicio" id="s3-nav-inicio" class="module-link">Inicio</a>
+          <a href="#s3-actividades" id="s3-nav-actividades" class="module-link">Actividades</a>
+          <button
+            type="button"
+            id="s3-nav-ayuda"
+            class="module-link link-btn-nav"
+            aria-expanded="false"
+            aria-controls="s3-help-panel"
+          >
+            Ayuda paso a paso
+          </button>
+        </nav>
+      </div>
+
+      <!-- Ayuda paso a paso desplegable -->
+      <div id="s3-help-panel" class="simple-help-box" hidden>
+        <h2>¿Cómo usar esta pantalla?</h2>
+        <ol class="simple-steps-list">
+          <li><strong>Paso 1:</strong> Toca uno de los 3 botones grandes para elegir qué quieres hacer, o toca el botón <strong>Hablar</strong> para decirlo con tu voz.</li>
+          <li><strong>Paso 2:</strong> Elige la hora, revisa tu nombre y teléfono, y toca el botón naranja <strong>Confirmar</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Indicador superior y resumen -->
+      <div id="s3-inicio" class="simple-status-bar">
+        <span class="simple-mode-badge">Modo: Lectura simple (Letra grande)</span>
+        <span id="s3-progress" class="simple-progress" aria-live="polite">Paso 1 de 2</span>
+      </div>
+
+      <div class="simple-summary-box" aria-live="polite">
+        <p id="s3-summary-text">
+          <strong>Resumen elegido:</strong> Lugar: Parque Central | Hora: 10:00 a. m.
+        </p>
+      </div>
+
+      <!-- Bloque Elige qué quieres hacer -->
+      <section id="s3-actividades" class="simple-block" aria-labelledby="s3-act-heading">
+        <h2 id="s3-act-heading" class="simple-heading">Elige qué quieres hacer</h2>
+        <div class="simple-activity-grid" role="group" aria-labelledby="s3-act-heading">
+          <button
+            type="button"
+            class="simple-activity-btn is-selected"
+            data-activity="Caminar"
+            data-place="Parque Central"
+            aria-pressed="true"
+          >
+            CAMINAR (2 pasos)
+          </button>
+          <button
+            type="button"
+            class="simple-activity-btn"
+            data-activity="Juegos"
+            data-place="Parque Central — Zona de Mesas"
+            aria-pressed="false"
+          >
+            JUEGOS (2 pasos)
+          </button>
+          <button
+            type="button"
+            class="simple-activity-btn"
+            data-activity="Talleres"
+            data-place="Casa del Vecino — Parque Central"
+            aria-pressed="false"
+          >
+            TALLERES (2 pasos)
+          </button>
+        </div>
+      </section>
+
+      <!-- Módulo multimodal por voz -->
+      <section class="simple-block voice-module" aria-labelledby="s3-voice-heading">
+        <h2 id="s3-voice-heading" class="simple-heading">¿Prefieres hablar o escuchar?</h2>
+
+        <div class="voice-buttons-row">
+          <button type="button" id="s3-mic-btn" class="btn-secondary simple-big-btn" aria-pressed="false">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z'/><path d='M19 10v2a7 7 0 0 1-14 0v-2'/><line x1='12' y1='19' x2='12' y2='23'/><line x1='8' y1='23' x2='16' y2='23'/></svg>"
+              alt="Ícono de micrófono"
+              width="24"
+              height="24"
+            >
+            <span>(Mic) Hablar</span>
+          </button>
+
+          <button type="button" id="s3-speak-btn" class="btn-secondary simple-big-btn">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/><path d='M15.54 8.46a5 5 0 0 1 0 7.07'/><path d='M19.07 4.93a10 10 0 0 1 0 14.14'/></svg>"
+              alt="Ícono de altavoz"
+              width="24"
+              height="24"
+            >
+            <span>(Altavoz) Escuchar</span>
+          </button>
+        </div>
+
+        <p id="s3-voice-status" class="voice-status" aria-live="polite">
+          Estado de voz: <strong>Escuchando...</strong>
+        </p>
+
+        <div class="voice-transcript-box">
+          <label for="s3-voice-text" class="simple-label">Esto es lo que entendimos (puedes cambiarlo):</label>
+          <textarea
+            id="s3-voice-text"
+            class="text-input simple-input"
+            rows="2"
+            readonly
+          >Quiero caminar mañana a las 10 de la mañana</textarea>
+
+          <div class="voice-edit-actions">
+            <button type="button" id="s3-edit-voice-btn" class="btn-outline simple-btn">Editar</button>
+            <button type="button" id="s3-manual-mode-btn" class="link-btn simple-link">Volver a modo manual</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bloque Tus datos mínimos -->
+      <section class="simple-block" aria-labelledby="s3-data-heading">
+        <h2 id="s3-data-heading" class="simple-heading">Tus datos mínimos (sin teclado difícil)</h2>
+
+        <form id="s3-form" novalidate>
+          <!-- Selección de horario con radios accesibles -->
+          <fieldset class="simple-fieldset">
+            <legend class="simple-label">Elige la hora que prefieres:</legend>
+            <div class="radio-card-group">
+              <label for="s3-hora-9" class="radio-card">
+                <input type="radio" id="s3-hora-9" name="s3-hora" value="9:00 a. m.">
+                <span>9:00 a. m.</span>
+              </label>
+
+              <label for="s3-hora-10" class="radio-card">
+                <input type="radio" id="s3-hora-10" name="s3-hora" value="10:00 a. m." checked>
+                <span>10:00 a. m.</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Campo Tu nombre -->
+          <div class="simple-field">
+            <label for="s3-nombre" class="simple-label">Tu nombre</label>
+            <div class="validated-input-row">
+              <input
+                type="text"
+                id="s3-nombre"
+                name="nombre"
+                class="text-input simple-input"
+                value="María Torres"
+                placeholder="María Torres"
+                autocomplete="name"
+                aria-describedby="s3-nombre-status"
+                required
+              >
+              <span id="s3-nombre-status" class="validation-msg is-valid" aria-live="polite">(✓) Listo</span>
+            </div>
+          </div>
+
+          <!-- Campo Tu teléfono -->
+          <div class="simple-field">
+            <label for="s3-telefono" class="simple-label">Tu teléfono</label>
+            <div class="validated-input-row">
+              <input
+                type="tel"
+                id="s3-telefono"
+                name="telefono"
+                class="text-input simple-input"
+                value="987 654 321"
+                placeholder="987 654 321"
+                inputmode="tel"
+                autocomplete="tel"
+                aria-describedby="s3-telefono-status"
+                required
+              >
+              <span id="s3-telefono-status" class="validation-msg is-valid" aria-live="polite">(✓) Listo</span>
+            </div>
+          </div>
+
+          <!-- Pie Pantalla 3 -->
+          <div class="simple-footer-actions">
+            <button type="button" id="s3-prev-btn" class="btn-outline simple-btn">Paso anterior</button>
+            <button type="button" id="s3-exit-btn" class="btn-outline simple-btn">Salir sin guardar</button>
+            <button type="submit" id="s3-confirm-btn" class="btn-accent simple-big-btn">Confirmar</button>
+          </div>
+        </form>
+
+        <div id="s3-final-status" class="confirm-banner simple-confirm" aria-live="polite" hidden></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <strong>Conecta Parques</strong> — Prototipo estático académico desarrollado bajo principios de Interacción Humano-Computador (HCI) y Accesibilidad Web WCAG 2.2 AA. Las reservas, verificaciones municipales y funciones de Inteligencia Artificial presentadas en esta interfaz son simuladas con fines demostrativos.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
